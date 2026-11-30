@@ -9,6 +9,8 @@ import sdams.gui.manager.ManagerMenu;
 import sdams.model.Manager;
 import sdams.model.User;
 import sdams.service.UserService;
+import sdams.gui.admin.AdministratorMenu;
+import sdams.model.Administrator;
 
 public class LoginForm extends javax.swing.JFrame {
 
@@ -127,6 +129,9 @@ public class LoginForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLoginActionPerformed
     private void openMenu(User user) {
         switch (user.getRole()) {
+            case ADMINISTRATOR:
+                new AdministratorMenu((Administrator) user).setVisible(true);
+                break;
             case MANAGER:
                 new ManagerMenu((Manager) user).setVisible(true);
                 break;
