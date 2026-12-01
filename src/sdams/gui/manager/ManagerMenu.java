@@ -19,7 +19,7 @@ public class ManagerMenu extends javax.swing.JFrame {
         initComponents();
     }
     
-        private Manager manager;   // the logged-in manager, used in later steps
+    private Manager manager;   // the logged-in manager, used in later steps
 
     public ManagerMenu(Manager manager) {
         initComponents();
@@ -114,7 +114,8 @@ public class ManagerMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLogoutActionPerformed
 
     private void btnManageAdminsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageAdminsActionPerformed
-        JOptionPane.showMessageDialog(this, "Coming soon.");
+        new ManageAdminsForm(manager).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnManageAdminsActionPerformed
 
     private void btnStaffReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffReportActionPerformed
