@@ -119,7 +119,8 @@ public class ManagerMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnManageAdminsActionPerformed
 
     private void btnStaffReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffReportActionPerformed
-        JOptionPane.showMessageDialog(this, "Coming soon.");
+        new StaffReportForm(manager).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnStaffReportActionPerformed
 
     private void btnRevenueReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRevenueReportActionPerformed
