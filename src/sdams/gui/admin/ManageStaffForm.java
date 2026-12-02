@@ -77,7 +77,41 @@ public class ManageStaffForm extends javax.swing.JFrame {
         }
         lblCount.setText(staffList.size() + " staff member(s) shown");
     }
+        /** Position of a role in the cboRole drop-down. */
+    private int getRoleIndex(Role role) {
+        for (int i = 0; i < STAFF_ROLES.length; i++) {
+            if (STAFF_ROLES[i] == role) {
+                return i;
+            }
+        }
+        return 0;
+    }
 
+    /** Empties the form so a new staff member can be added. */
+    private void clearForm() {
+        txtId.setText("");
+        txtName.setText("");
+        txtUsername.setText("");
+        txtPassword.setText("");
+        txtEmail.setText("");
+        txtPhone.setText("");
+        cboRole.setSelectedIndex(0);
+        cboRole.setEnabled(true);    // role can be chosen again for a new person
+        tblStaff.clearSelection();
+    }
+
+    /** Shows the service's error, or the success message and refreshes the screen. */
+    private void showResult(String error, String successMessage) {
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error, "Error", JOptionPane.ERROR_MESSAGE);
+            return;                  // keep what the user typed so they can fix it
+        }
+        JOptionPane.showMessageDialog(this, successMessage);
+        txtSearch.setText("");
+        cboFilterRole.setSelectedIndex(0);
+        loadTable(staffService.getAllStaff());
+        clearForm();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -102,7 +136,6 @@ public class ManageStaffForm extends javax.swing.JFrame {
         txtId = new javax.swing.JTextField();
         txtName = new javax.swing.JTextField();
         txtUsername = new javax.swing.JTextField();
-        txtPassword = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
@@ -114,6 +147,7 @@ public class ManageStaffForm extends javax.swing.JFrame {
         btnDelete = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
+        txtPassword = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -141,6 +175,11 @@ public class ManageStaffForm extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblStaff.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblStaffMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblStaff);
 
         lblCount.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -165,8 +204,6 @@ public class ManageStaffForm extends javax.swing.JFrame {
 
         txtUsername.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel5.setText("Email : ");
 
@@ -185,19 +222,25 @@ public class ManageStaffForm extends javax.swing.JFrame {
 
         btnAdd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnAdd.setText("Add");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnUpdate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnUpdate.setText("Update");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
         btnDelete.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnDelete.setText("Delete");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         btnClear.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnClear.setText("Clear");
+        btnClear.addActionListener(this::btnClearActionPerformed);
 
         btnBack.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
+
+        txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -301,9 +344,10 @@ public class ManageStaffForm extends javax.swing.JFrame {
                     .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel4)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel4)
+                        .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel7)
                         .addComponent(cboRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
@@ -343,6 +387,77 @@ public class ManageStaffForm extends javax.swing.JFrame {
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
      this.dispose();   // close this screen; the menu is still open behind it       
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void tblStaffMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblStaffMouseClicked
+    int row = tblStaff.getSelectedRow();
+        if (row == -1) {
+            return;                                   // clicked empty space
+        }
+
+        String id = tableModel.getValueAt(row, 0).toString();   // column 0 = ID
+        User staff = staffService.findById(id);                // fresh copy from the file
+        if (staff == null) {
+            JOptionPane.showMessageDialog(this, "This staff member no longer exists.");
+            loadTable(staffService.getAllStaff());
+            return;
+        }
+
+        txtId.setText(staff.getId());
+        txtName.setText(staff.getName());
+        txtUsername.setText(staff.getUsername());
+        txtPassword.setText(staff.getPassword());
+        txtEmail.setText(staff.getEmail());
+        txtPhone.setText(staff.getPhone());
+        cboRole.setSelectedIndex(getRoleIndex(staff.getRole()));
+        cboRole.setEnabled(false);   // role can't change on update (the ID prefix belongs to it)  
+    }//GEN-LAST:event_tblStaffMouseClicked
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+    if (!txtId.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "This staff member already exists.\n"
+                    + "Click Clear to add a new one, or Update to save changes.");
+            return;
+        }
+
+        Role role = STAFF_ROLES[cboRole.getSelectedIndex()];
+        String error = staffService.addStaff(role, txtName.getText(), txtUsername.getText(),
+                new String(txtPassword.getPassword()), txtEmail.getText(), txtPhone.getText());
+        showResult(error, "New " + role.getDisplayName() + " added.");    // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+    String id = txtId.getText();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a staff member from the table first.");
+            return;
+        }
+
+        String error = staffService.updateStaff(id, txtName.getText(), txtUsername.getText(),
+                new String(txtPassword.getPassword()), txtEmail.getText(), txtPhone.getText());
+        showResult(error, "Staff member " + id + " updated.");    
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    String id = txtId.getText();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a staff member from the table first.");
+            return;
+        }
+
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Delete " + txtName.getText() + " (" + id + ")?\nThis cannot be undone.",
+                "Confirm delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choice != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        String error = staffService.deleteStaff(id);
+        showResult(error, "Staff member " + id + " deleted.");        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+    clearForm();    // TODO add your handling code here:
+    }//GEN-LAST:event_btnClearActionPerformed
 
     /**
      * @param args the command line arguments
@@ -393,7 +508,7 @@ public class ManageStaffForm extends javax.swing.JFrame {
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtName;
-    private javax.swing.JTextField txtPassword;
+    private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtPhone;
     private javax.swing.JTextField txtSearch;
     private javax.swing.JTextField txtUsername;
