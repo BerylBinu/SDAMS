@@ -228,11 +228,11 @@ public class ManageAdminsForm extends javax.swing.JFrame {
                                             .addComponent(btnDelete)
                                             .addGap(18, 18, 18)
                                             .addComponent(btnClear))))))
-                        .addContainerGap(95, Short.MAX_VALUE))))
+                        .addContainerGap(119, Short.MAX_VALUE))))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(418, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addGap(394, 394, 394))
+                .addGap(418, 418, 418))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -285,7 +285,7 @@ public class ManageAdminsForm extends javax.swing.JFrame {
                             .addComponent(btnClear))
                         .addGap(18, 18, 18)
                         .addComponent(btnBack)))
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(50, Short.MAX_VALUE))
         );
 
         pack();
