@@ -107,11 +107,11 @@ public class AdministratorMenu extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnManageStaffActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageStaffActionPerformed
-                   new ManageStaffForm().setVisible(true);
+           new ManageStaffForm().setVisible(true);
     }//GEN-LAST:event_btnManageStaffActionPerformed
 
     private void btnManageStudentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageStudentsActionPerformed
-           JOptionPane.showMessageDialog(this, "Manage Students screen coming in Step 9.");        
+           new ManageStudentsForm().setVisible(true);        
     }//GEN-LAST:event_btnManageStudentsActionPerformed
 
     private void btnPaymentRecordsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaymentRecordsActionPerformed
