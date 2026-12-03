@@ -353,7 +353,7 @@ public class ManageStudentsForm extends javax.swing.JFrame {
         }
         String error = studentService.addStudent(txtName.getText(), txtUsername.getText(),
                 new String(txtPassword.getPassword()), txtEmail.getText(), txtPhone.getText());
-        showResult(error, "New student added.");    // TODO add your handling code here:
+        showResult(error, "New student added.");    
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
@@ -380,11 +380,11 @@ public class ManageStudentsForm extends javax.swing.JFrame {
             return;
         }
         String error = studentService.deleteStudent(id);
-        showResult(error, "Student " + id + " deleted.");        // TODO add your handling code here:
+        showResult(error, "Student " + id + " deleted.");        
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-    clearForm();    // TODO add your handling code here:
+    clearForm();   
     }//GEN-LAST:event_btnClearActionPerformed
 
     /**

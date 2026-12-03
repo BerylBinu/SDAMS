@@ -422,7 +422,7 @@ public class ManageStaffForm extends javax.swing.JFrame {
         Role role = STAFF_ROLES[cboRole.getSelectedIndex()];
         String error = staffService.addStaff(role, txtName.getText(), txtUsername.getText(),
                 new String(txtPassword.getPassword()), txtEmail.getText(), txtPhone.getText());
-        showResult(error, "New " + role.getDisplayName() + " added.");    // TODO add your handling code here:
+        showResult(error, "New " + role.getDisplayName() + " added.");    
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
@@ -452,11 +452,11 @@ public class ManageStaffForm extends javax.swing.JFrame {
         }
 
         String error = staffService.deleteStaff(id);
-        showResult(error, "Staff member " + id + " deleted.");        // TODO add your handling code here:
+        showResult(error, "Staff member " + id + " deleted.");        
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-    clearForm();    // TODO add your handling code here:
+    clearForm();    
     }//GEN-LAST:event_btnClearActionPerformed
 
     /**
