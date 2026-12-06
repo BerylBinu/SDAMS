@@ -11,6 +11,8 @@ import sdams.model.User;
 import sdams.service.UserService;
 import sdams.gui.admin.AdministratorMenu;
 import sdams.model.Administrator;
+import sdams.gui.student.StudentMenu;
+import sdams.model.Student;
 
 public class LoginForm extends javax.swing.JFrame {
 
@@ -136,9 +138,9 @@ public class LoginForm extends javax.swing.JFrame {
                 new ManagerMenu((Manager) user).setVisible(true);
                 break;
             // Each teammate adds their case when their menu is ready, e.g.:
-            // case STUDENT:
-            //     new StudentMenu((Student) user).setVisible(true);
-            //     break;
+            case STUDENT:
+                 new StudentMenu((Student) user).setVisible(true);
+                 break;
             default:
                 JOptionPane.showMessageDialog(this,
                         "The " + user.getRole() + " menu is not ready yet.");
