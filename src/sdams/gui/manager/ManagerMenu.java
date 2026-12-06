@@ -19,7 +19,7 @@ public class ManagerMenu extends javax.swing.JFrame {
         initComponents();
     }
     
-        private Manager manager;   // the logged-in manager, used in later steps
+    private Manager manager;   // the logged-in manager, used in later steps
 
     public ManagerMenu(Manager manager) {
         initComponents();
@@ -72,7 +72,7 @@ public class ManagerMenu extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(161, Short.MAX_VALUE)
                 .addComponent(btnLogout)
                 .addGap(161, 161, 161))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -84,7 +84,7 @@ public class ManagerMenu extends javax.swing.JFrame {
                     .addComponent(btnRevenueReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnStaffReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnManageAdmins, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE))
-                .addContainerGap(121, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -97,9 +97,9 @@ public class ManagerMenu extends javax.swing.JFrame {
                 .addComponent(btnStaffReport)
                 .addGap(18, 18, 18)
                 .addComponent(btnRevenueReport)
-                .addGap(48, 48, 48)
+                .addGap(35, 35, 35)
                 .addComponent(btnLogout)
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addContainerGap(52, Short.MAX_VALUE))
         );
 
         pack();
@@ -114,15 +114,18 @@ public class ManagerMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLogoutActionPerformed
 
     private void btnManageAdminsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageAdminsActionPerformed
-        JOptionPane.showMessageDialog(this, "Coming soon.");
+        new ManageAdminsForm(manager).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnManageAdminsActionPerformed
 
     private void btnStaffReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffReportActionPerformed
-        JOptionPane.showMessageDialog(this, "Coming soon.");
+        new StaffReportForm(manager).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnStaffReportActionPerformed
 
     private void btnRevenueReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRevenueReportActionPerformed
-        JOptionPane.showMessageDialog(this, "Coming soon.");
+        new RevenueReportForm(manager).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnRevenueReportActionPerformed
 
     /**
