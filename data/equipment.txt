@@ -1,0 +1,5 @@
+E0001|Training Mat|Mats|10|Good|Room A
+E0002|Boxing Gloves|Gloves|8|Good|Room B
+E0003|Dumbells|Weights|9|Good|Room D
+E0003|Bloxing Gloves|Gloves|5|Good|Room C
+E0004|test pads|pads|5|good|cardio room

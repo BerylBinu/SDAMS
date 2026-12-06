@@ -11,7 +11,7 @@ import sdams.model.User;
 import sdams.service.UserService;
 import sdams.gui.admin.AdministratorMenu;
 import sdams.model.Administrator;
-
+import sdams.gui.facilities.FacilitiesMenuForm;
 public class LoginForm extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
@@ -135,7 +135,11 @@ public class LoginForm extends javax.swing.JFrame {
             case MANAGER:
                 new ManagerMenu((Manager) user).setVisible(true);
                 break;
-            // Each teammate adds their case when their menu is ready, e.g.:
+                        case FACILITIES_OFFICER:
+                FacilitiesMenuForm facilitiesMenu = new FacilitiesMenuForm();
+                facilitiesMenu.setLocationRelativeTo(this);
+                facilitiesMenu.setVisible(true);
+                break;// Each teammate adds their case when their menu is ready, e.g.:
             // case STUDENT:
             //     new StudentMenu((Student) user).setVisible(true);
             //     break;
