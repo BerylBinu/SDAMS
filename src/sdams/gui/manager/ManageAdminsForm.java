@@ -88,10 +88,15 @@ public class ManageAdminsForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel1.setText("Manage Administrators");
 
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel2.setText("Search:");
 
+        txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
@@ -113,35 +118,60 @@ public class ManageAdminsForm extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tblAdmins);
 
+        lblCount.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         lblCount.setText("Total administrators: 0");
 
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel3.setText("ID:");
 
+        txtId.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel4.setText("Name:");
 
+        txtName.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel5.setText("Username:");
 
+        txtUsername.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel6.setText("Password:");
 
+        txtPassword.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel7.setText("Email:");
 
+        jLabel8.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel8.setText("Phone:");
 
+        txtEmail.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        txtPhone.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        btnAdd.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnAdd.setText("Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
+        btnUpdate.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnUpdate.setText("Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
+        btnDelete.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnDelete.setText("Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
+        btnClear.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnClear.setText("Clear");
         btnClear.addActionListener(this::btnClearActionPerformed);
 
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
+        jLabel9.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel9.setText("Please enter your choice:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -198,11 +228,11 @@ public class ManageAdminsForm extends javax.swing.JFrame {
                                             .addComponent(btnDelete)
                                             .addGap(18, 18, 18)
                                             .addComponent(btnClear))))))
-                        .addContainerGap(91, Short.MAX_VALUE))))
+                        .addContainerGap(119, Short.MAX_VALUE))))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(418, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addGap(394, 394, 394))
+                .addGap(418, 418, 418))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -210,8 +240,8 @@ public class ManageAdminsForm extends javax.swing.JFrame {
                 .addGap(30, 30, 30)
                 .addComponent(jLabel1)
                 .addGap(29, 29, 29)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
                             .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -245,7 +275,7 @@ public class ManageAdminsForm extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel8)
                             .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(32, 32, 32)
                         .addComponent(jLabel9)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -255,7 +285,7 @@ public class ManageAdminsForm extends javax.swing.JFrame {
                             .addComponent(btnClear))
                         .addGap(18, 18, 18)
                         .addComponent(btnBack)))
-                .addContainerGap(53, Short.MAX_VALUE))
+                .addContainerGap(50, Short.MAX_VALUE))
         );
 
         pack();

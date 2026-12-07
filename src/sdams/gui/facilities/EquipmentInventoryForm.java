@@ -132,8 +132,6 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(equipmentTable);
 
-        searchField.setText("searchField");
-
         jButton1.setText("Search");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
@@ -154,8 +152,8 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jScrollPane1)
+                        .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)

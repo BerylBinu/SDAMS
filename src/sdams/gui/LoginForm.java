@@ -12,9 +12,13 @@ import sdams.service.UserService;
 import sdams.gui.admin.AdministratorMenu;
 import sdams.model.Administrator;
 import sdams.gui.facilities.FacilitiesMenuForm;
+import sdams.gui.student.StudentMenu;
+import sdams.model.Student; 
+
 public class LoginForm extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
+    // Your existing private static final line goes here.
+private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
 
     private final UserService userService = new UserService();
 
@@ -43,16 +47,22 @@ public class LoginForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel1.setText("SDAMS LOGIN");
 
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel2.setText("Username:");
 
+        txtUsername.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         txtUsername.addActionListener(this::txtUsernameActionPerformed);
 
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel3.setText("Password:");
 
+        txtPassword.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         txtPassword.addActionListener(this::txtPasswordActionPerformed);
 
+        btnLogin.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnLogin.setText("Login");
         btnLogin.addActionListener(this::btnLoginActionPerformed);
 
@@ -71,9 +81,9 @@ public class LoginForm extends javax.swing.JFrame {
                     .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 210, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
-                .addGap(162, 162, 162)
+                .addGap(158, 158, 158)
                 .addComponent(jLabel1)
-                .addContainerGap(161, Short.MAX_VALUE))
+                .addContainerGap(159, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(164, 164, 164)
                 .addComponent(btnLogin)
@@ -129,28 +139,25 @@ public class LoginForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLoginActionPerformed
     private void openMenu(User user) {
         switch (user.getRole()) {
-            case ADMINISTRATOR:
-                new AdministratorMenu((Administrator) user).setVisible(true);
-                break;
-            case MANAGER:
-                new ManagerMenu((Manager) user).setVisible(true);
-                break;
                         case FACILITIES_OFFICER:
                 FacilitiesMenuForm facilitiesMenu = new FacilitiesMenuForm();
                 facilitiesMenu.setLocationRelativeTo(this);
                 facilitiesMenu.setVisible(true);
-                break;// Each teammate adds their case when their menu is ready, e.g.:
-            // case STUDENT:
-            //     new StudentMenu((Student) user).setVisible(true);
-            //     break;
+                break;
+
+            case STUDENT:
+                new StudentMenu((Student) user).setVisible(true);
+                break;
+
             default:
                 JOptionPane.showMessageDialog(this,
-                        "The " + user.getRole() + " menu is not ready yet.");
-                return;   // stay on the login screen
+                        "The " + user.getRole() + " menu is not available yet.");
+                return;
         }
-        this.dispose();   // close the login window
-    }
 
+        dispose();
+    }
+          
     /**
      * @param args the command line arguments
      */
