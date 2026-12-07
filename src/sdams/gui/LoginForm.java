@@ -11,12 +11,14 @@ import sdams.model.User;
 import sdams.service.UserService;
 import sdams.gui.admin.AdministratorMenu;
 import sdams.model.Administrator;
+import sdams.gui.facilities.FacilitiesMenuForm;
 import sdams.gui.student.StudentMenu;
-import sdams.model.Student;
+import sdams.model.Student; 
 
 public class LoginForm extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
+    // Your existing private static final line goes here.
+private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
 
     private final UserService userService = new UserService();
 
@@ -137,24 +139,25 @@ public class LoginForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLoginActionPerformed
     private void openMenu(User user) {
         switch (user.getRole()) {
-            case ADMINISTRATOR:
-                new AdministratorMenu((Administrator) user).setVisible(true);
+                        case FACILITIES_OFFICER:
+                FacilitiesMenuForm facilitiesMenu = new FacilitiesMenuForm();
+                facilitiesMenu.setLocationRelativeTo(this);
+                facilitiesMenu.setVisible(true);
                 break;
-            case MANAGER:
-                new ManagerMenu((Manager) user).setVisible(true);
-                break;
-            // Each teammate adds their case when their menu is ready, e.g.:
+
             case STUDENT:
-                 new StudentMenu((Student) user).setVisible(true);
-                 break;
+                new StudentMenu((Student) user).setVisible(true);
+                break;
+
             default:
                 JOptionPane.showMessageDialog(this,
-                        "The " + user.getRole() + " menu is not ready yet.");
-                return;   // stay on the login screen
+                        "The " + user.getRole() + " menu is not available yet.");
+                return;
         }
-        this.dispose();   // close the login window
-    }
 
+        dispose();
+    }
+          
     /**
      * @param args the command line arguments
      */
