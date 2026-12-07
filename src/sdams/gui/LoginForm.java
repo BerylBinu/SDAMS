@@ -11,6 +11,8 @@ import sdams.model.User;
 import sdams.service.UserService;
 import sdams.gui.admin.AdministratorMenu;
 import sdams.model.Administrator;
+import sdams.gui.instructor.InstructorMenu;
+import sdams.model.Instructor;
 
 public class LoginForm extends javax.swing.JFrame {
 
@@ -134,6 +136,9 @@ public class LoginForm extends javax.swing.JFrame {
                 break;
             case MANAGER:
                 new ManagerMenu((Manager) user).setVisible(true);
+                break;
+            case INSTRUCTOR:
+                new InstructorMenu((Instructor) user).setVisible(true);
                 break;
             // Each teammate adds their case when their menu is ready, e.g.:
             // case STUDENT:
