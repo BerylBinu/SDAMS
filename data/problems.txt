@@ -1,1 +1,3 @@
-FP0001|I0001|Broken training mat|Mat torn near the corner of Room A|Room A|2026-12-08|IN_PROGRESS|Solved
+FP0001|I0001|Broken training mat|Mat torn near the corner of Room A|Room A|2026-12-08|OPEN|
+FP0002|I0002|Air-conditioning not working|Aircon in Room B is blowing warm air|Room B|2026-12-03|IN_PROGRESS|Technician booked for 10 Dec
+FP0003|I0003|Flickering lights|Two ceiling lights flicker during class|Room C|2026-11-25|RESOLVED|Bulbs replaced

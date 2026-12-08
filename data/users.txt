@@ -2,6 +2,10 @@ M0001|Siti Aminah|manager|admin123|siti@sda.com|0121112222|MANAGER
 A0001|Ali bin Abu|ali01|pass123|ali@sda.com|0123456789|ADMINISTRATOR
 A0002|Tan Mei Ling|meiling|pass123|meiling@sda.com|0167778888|ADMINISTRATOR
 I0001|Raj Kumar|raj|pass123|raj@sda.com|0193334444|INSTRUCTOR
+I0002|Sarah Wong|sarah|pass123|sarah@sda.com|0124445555|INSTRUCTOR
+I0003|Daniel Tan|daniel|pass123|daniel@sda.com|0136667777|INSTRUCTOR
 F0001|Lim Wei Jie|weijie|pass123|weijie@sda.com|0175556666|FACILITIES_OFFICER
 T0001|Nur Aisyah|aisyah|pass123|aisyah@sda.com|0189990000|ATTENDANCE_OFFICER
 S0001|John Lee|john|pass123|john@mail.com|0112223333|STUDENT
+S0002|Aisha Rahman|aisha|pass123|aisha@mail.com|0145556666|STUDENT
+S0003|Kevin Lim|kevin|pass123|kevin@mail.com|0167778899|STUDENT
