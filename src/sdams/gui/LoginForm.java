@@ -12,6 +12,7 @@ import sdams.service.UserService;
 import sdams.gui.admin.AdministratorMenu;
 import sdams.model.Administrator;
 import sdams.gui.facilities.FacilitiesMenuForm;
+import sdams.model.FacilitiesOfficer;
 import sdams.gui.student.StudentMenu;
 import sdams.model.Student;
 import sdams.gui.instructor.InstructorMenu;
@@ -153,7 +154,7 @@ private static final java.util.logging.Logger logger = java.util.logging.Logger.
                 new StudentMenu((Student) user).setVisible(true);
                 break;
             case FACILITIES_OFFICER:
-                FacilitiesMenuForm facilitiesMenu = new FacilitiesMenuForm();
+                FacilitiesMenuForm facilitiesMenu = new FacilitiesMenuForm((FacilitiesOfficer) user);
                 facilitiesMenu.setLocationRelativeTo(this);
                 facilitiesMenu.setVisible(true);
                 break;

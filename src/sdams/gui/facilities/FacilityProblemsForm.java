@@ -24,6 +24,31 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
         initComponents();
         loadProblems("");
     }
+
+    private sdams.model.FacilitiesOfficer officer;   // the logged-in officer, used by Back
+
+    public FacilityProblemsForm(sdams.model.FacilitiesOfficer officer) {
+        this();
+        this.officer = officer;
+        backOnClose();
+    }
+
+    /** Back button: return to the Facilities menu. */
+    private void goBack() {
+        new FacilitiesMenuForm(officer).setVisible(true);
+        this.dispose();
+    }
+
+    /** Makes the window's X go back to the menu instead of just closing. */
+    private void backOnClose() {
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                goBack();
+            }
+        });
+    }
             private void loadProblems(String keyword) {
         String[] columns = {"ID", "Title", "Location", "Status", "Remarks",
                             "Instructor ID", "Report Date", "Description"};
@@ -69,6 +94,7 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         problemSearchField = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Facility Problems");
@@ -92,6 +118,9 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
         jButton2.setText("Update Status");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
+        btnBack.setText("Back");
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -104,6 +133,9 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
                 .addComponent(jButton2)
                 .addGap(0, 141, Short.MAX_VALUE))
             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(btnBack))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -112,8 +144,11 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
                     .addComponent(jButton1)
                     .addComponent(problemSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnBack)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -202,6 +237,10 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
         }        // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        goBack();
+    }//GEN-LAST:event_btnBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -228,6 +267,7 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JScrollPane jScrollPane1;

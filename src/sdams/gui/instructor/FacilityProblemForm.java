@@ -20,11 +20,30 @@ public class FacilityProblemForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         tblProblems.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         refresh(service.getProblemsByInstructor(instructor.getId()));
+        backOnClose();
+    }
+
+    /** Back button: return to the Instructor menu. */
+    private void goBack() {
+        new InstructorMenu(instructor).setVisible(true);
+        this.dispose();
+    }
+
+    /** Makes the window's X go back to the menu instead of just closing. */
+    private void backOnClose() {
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                goBack();
+            }
+        });
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
         lblHeading = new javax.swing.JLabel();
         lblTitle = new javax.swing.JLabel();
         lblDescription = new javax.swing.JLabel();
@@ -42,61 +61,157 @@ public class FacilityProblemForm extends javax.swing.JFrame {
         btnClear = new javax.swing.JButton();
         scrollPane = new javax.swing.JScrollPane();
         tblProblems = new javax.swing.JTable();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("SDAMS - Facility Problems");
-        lblHeading.setFont(new java.awt.Font("Segoe UI", 1, 18));
+
+        lblHeading.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblHeading.setText("FACILITY PROBLEM REPORTS");
+
         lblTitle.setText("Title:");
+
         lblDescription.setText("Description:");
+
         lblLocation.setText("Location:");
+
         lblSearch.setText("Search:");
+
         btnAdd.setText("Add Report");
         btnAdd.addActionListener(this::btnAddActionPerformed);
+
         btnUpdate.setText("Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
         btnDelete.setText("Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
+
         btnView.setText("View All");
         btnView.addActionListener(this::btnViewActionPerformed);
+
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
+
         btnClear.setText("Clear");
         btnClear.addActionListener(this::btnClearActionPerformed);
-        tblProblems.setModel(new DefaultTableModel(new Object[][]{},
-                new String[]{"Problem ID", "Title", "Description", "Location", "Reported", "Status", "Remarks"}) {
-            @Override public boolean isCellEditable(int row, int column) { return false; }
+
+        tblProblems.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Problem ID", "Title", "Description", "Location", "Reported", "Status", "Remarks"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
-        tblProblems.getSelectionModel().addListSelectionListener(this::tblProblemsValueChanged);
         scrollPane.setViewportView(tblProblems);
+
+        btnBack.setText("Back");
+        btnBack.addActionListener(this::btnBackActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, 0)
+                                .addComponent(txtTitle))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblDescription, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, 0)
+                                .addComponent(txtDescription))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, 0)
+                                .addComponent(txtLocation)))
+                        .addGap(12, 12, 12))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnAdd)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnUpdate)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnDelete)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnView)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnClear))
+                            .addComponent(lblSearch))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(scrollPane)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnBack)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 672, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnSearch)))))
+                .addGap(12, 12, 12))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(295, Short.MAX_VALUE)
                 .addComponent(lblHeading)
-                .addGroup(layout.createSequentialGroup().addComponent(lblTitle, 95, 95, 95).addComponent(txtTitle, 0, 700, Short.MAX_VALUE))
-                .addGroup(layout.createSequentialGroup().addComponent(lblDescription, 95, 95, 95).addComponent(txtDescription, 0, 700, Short.MAX_VALUE))
-                .addGroup(layout.createSequentialGroup().addComponent(lblLocation, 95, 95, 95).addComponent(txtLocation, 0, 700, Short.MAX_VALUE))
-                .addGroup(layout.createSequentialGroup().addComponent(btnAdd).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(btnUpdate).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(btnDelete).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(btnView).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(btnClear))
-                .addGroup(layout.createSequentialGroup().addComponent(lblSearch, 95, 95, 95).addComponent(txtSearch, 0, 500, Short.MAX_VALUE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(btnSearch))
-                .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 795, Short.MAX_VALUE))
-            .addContainerGap()));
-        layout.setVerticalGroup(layout.createSequentialGroup().addContainerGap()
-            .addComponent(lblHeading).addGap(12)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(lblTitle).addComponent(txtTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(lblDescription).addComponent(txtDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(lblLocation).addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(btnAdd).addComponent(btnUpdate).addComponent(btnDelete).addComponent(btnView).addComponent(btnClear))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(lblSearch).addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(btnSearch))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(scrollPane, 0, 300, Short.MAX_VALUE).addContainerGap());
+                .addGap(295, 295, 295))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(lblHeading)
+                .addGap(18, 18, 18)
+                .addComponent(lblTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblDescription)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblLocation)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAdd)
+                    .addComponent(btnUpdate)
+                    .addComponent(btnDelete)
+                    .addComponent(btnView)
+                    .addComponent(btnClear))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSearch)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
+                .addGap(53, 53, 53)
+                .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnBack)
+                .addContainerGap(21, Short.MAX_VALUE))
+        );
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        goBack();
+    }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) { addReport(); }
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) { updateReport(); }
@@ -170,10 +285,23 @@ public class FacilityProblemForm extends javax.swing.JFrame {
     private void message(String text) { JOptionPane.showMessageDialog(this, text); }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAdd, btnClear, btnDelete, btnSearch, btnUpdate, btnView;
-    private javax.swing.JLabel lblDescription, lblHeading, lblLocation, lblSearch, lblTitle;
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JButton btnView;
+    private javax.swing.JLabel lblDescription;
+    private javax.swing.JLabel lblHeading;
+    private javax.swing.JLabel lblLocation;
+    private javax.swing.JLabel lblSearch;
+    private javax.swing.JLabel lblTitle;
     private javax.swing.JScrollPane scrollPane;
     private javax.swing.JTable tblProblems;
-    private javax.swing.JTextField txtDescription, txtLocation, txtSearch, txtTitle;
+    private javax.swing.JTextField txtDescription;
+    private javax.swing.JTextField txtLocation;
+    private javax.swing.JTextField txtSearch;
+    private javax.swing.JTextField txtTitle;
     // End of variables declaration//GEN-END:variables
 }

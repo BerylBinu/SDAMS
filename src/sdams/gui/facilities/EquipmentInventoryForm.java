@@ -25,9 +25,34 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
      * Creates new form EquipmentInventoryForm
      */
     public EquipmentInventoryForm() {
-       
+
         initComponents();
         loadEquipment("");
+    }
+
+    private sdams.model.FacilitiesOfficer officer;   // the logged-in officer, used by Back
+
+    public EquipmentInventoryForm(sdams.model.FacilitiesOfficer officer) {
+        this();
+        this.officer = officer;
+        backOnClose();
+    }
+
+    /** Back button: return to the Facilities menu. */
+    private void goBack() {
+        new FacilitiesMenuForm(officer).setVisible(true);
+        this.dispose();
+    }
+
+    /** Makes the window's X go back to the menu instead of just closing. */
+    private void backOnClose() {
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                goBack();
+            }
+        });
     }
            private void showEquipmentDialog(int row) {
         boolean editing = row >= 0;
@@ -115,6 +140,7 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Equipment Inventory");
@@ -144,6 +170,9 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
         jButton4.setText("Edit Equipment");
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
+        btnBack.setText("Back");
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -165,6 +194,10 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButton3)
                         .addGap(0, 0, Short.MAX_VALUE))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnBack)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -177,7 +210,9 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
                     .addComponent(jButton4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnBack)
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         pack();
@@ -230,6 +265,10 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
      showEquipmentDialog(row);        // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        goBack();
+    }//GEN-LAST:event_btnBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -256,6 +295,7 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
     private javax.swing.JTable equipmentTable;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;

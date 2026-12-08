@@ -4,13 +4,18 @@
  */
 package sdams.gui.facilities;
 
+import sdams.gui.LoginForm;
+import sdams.model.FacilitiesOfficer;
+
 /**
  *
  * @author maoued
  */
 public class FacilitiesMenuForm extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FacilitiesMenuForm.class.getName());
+
+    private FacilitiesOfficer officer;   // the logged-in facilities officer
 
     /**
      * Creates new form FacilitiesMenuForm
@@ -18,6 +23,21 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
     public FacilitiesMenuForm() {
         initComponents();
                 getContentPane().setBackground(java.awt.Color.WHITE);
+    }
+
+    public FacilitiesMenuForm(FacilitiesOfficer officer) {
+        this();
+        this.officer = officer;
+        if (officer != null) {
+            jLabel1.setText("Welcome, " + officer.getName());
+        }
+        setLocationRelativeTo(null);
+    }
+
+    /** Logout button: back to the login screen. */
+    private void logout() {
+        new LoginForm().setVisible(true);
+        this.dispose();
     }
 
     /**
@@ -35,6 +55,7 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Facilities Officer");
@@ -83,10 +104,14 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        btnLogout.setText("Logout");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -94,7 +119,10 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
                     .addComponent(jButton1)
                     .addComponent(jButton3))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnLogout)
+                .addGap(19, 19, 19))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -106,29 +134,38 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
                 .addComponent(jButton2)
                 .addGap(18, 18, 18)
                 .addComponent(jButton3)
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnLogout)
+                .addContainerGap(20, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-               EquipmentInventoryForm inventory = new EquipmentInventoryForm();
+        EquipmentInventoryForm inventory = new EquipmentInventoryForm(officer);
         inventory.setLocationRelativeTo(this);
         inventory.setVisible(true);
+        this.dispose();   // close the menu; the screen's Back button reopens it
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-            FacilityProblemsForm problems = new FacilityProblemsForm();
+        FacilityProblemsForm problems = new FacilityProblemsForm(officer);
         problems.setLocationRelativeTo(this);
-        problems.setVisible(true);    // TODO add your handling code here:
+        problems.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-       StockReportsForm reports = new StockReportsForm();
-     reports.setLocationRelativeTo(this);
-     reports.setVisible(true);      // TODO add your handling code here:
+        StockReportsForm reports = new StockReportsForm(officer);
+        reports.setLocationRelativeTo(this);
+        reports.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        logout();
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments
@@ -156,6 +193,7 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnLogout;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;

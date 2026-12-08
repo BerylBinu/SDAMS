@@ -16,11 +16,30 @@ public class InstructorRatingsForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         displayRatings(service.getRatingsByInstructor(instructor.getId()));
+        backOnClose();
+    }
+
+    /** Back button: return to the Instructor menu. */
+    private void goBack() {
+        new InstructorMenu(instructor).setVisible(true);
+        this.dispose();
+    }
+
+    /** Makes the window's X go back to the menu instead of just closing. */
+    private void backOnClose() {
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                goBack();
+            }
+        });
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
         lblHeading = new javax.swing.JLabel();
         lblSearch = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
@@ -28,38 +47,93 @@ public class InstructorRatingsForm extends javax.swing.JFrame {
         btnViewAll = new javax.swing.JButton();
         scrollPane = new javax.swing.JScrollPane();
         tblRatings = new javax.swing.JTable();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("SDAMS - Student Ratings");
-        lblHeading.setFont(new java.awt.Font("Segoe UI", 1, 18));
+
+        lblHeading.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblHeading.setText("STUDENT RATINGS");
+
         lblSearch.setText("Search by rating, student, class, score, comment or date:");
+
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
+
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
+
         btnViewAll.setText("View All");
         btnViewAll.addActionListener(this::btnViewAllActionPerformed);
-        txtSearch.addActionListener(this::txtSearchActionPerformed);
-        tblRatings.setModel(new DefaultTableModel(new Object[][]{},
-                new String[]{"Rating ID", "Student ID", "Class ID", "Score", "Comment", "Date"}) {
-            @Override public boolean isCellEditable(int row, int column) { return false; }
+
+        tblRatings.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Rating ID", "Student ID", "Class ID", "Score", "Comment", "Date"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
         scrollPane.setViewportView(tblRatings);
 
+        btnBack.setText("Back");
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnBack))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(12, 12, 12)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblHeading)
+                            .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 810, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblSearch)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtSearch, javax.swing.GroupLayout.DEFAULT_SIZE, 321, Short.MAX_VALUE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnSearch)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnViewAll)))))
+                .addGap(12, 12, 12))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
                 .addComponent(lblHeading)
-                .addGroup(layout.createSequentialGroup().addComponent(lblSearch).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(txtSearch, 0, 260, Short.MAX_VALUE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(btnSearch).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(btnViewAll))
-                .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 810, Short.MAX_VALUE))
-            .addContainerGap()));
-        layout.setVerticalGroup(layout.createSequentialGroup().addContainerGap()
-            .addComponent(lblHeading).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(lblSearch).addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(btnSearch).addComponent(btnViewAll))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-            .addComponent(scrollPane, 0, 350, Short.MAX_VALUE).addContainerGap());
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSearch)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch)
+                    .addComponent(btnViewAll))
+                .addGap(18, 18, 18)
+                .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnBack)
+                .addContainerGap(24, Short.MAX_VALUE))
+        );
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        goBack();
+    }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {
         displayRatings(service.searchRatings(instructor.getId(), txtSearch.getText()));
@@ -77,8 +151,11 @@ public class InstructorRatingsForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnSearch, btnViewAll;
-    private javax.swing.JLabel lblHeading, lblSearch;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnViewAll;
+    private javax.swing.JLabel lblHeading;
+    private javax.swing.JLabel lblSearch;
     private javax.swing.JScrollPane scrollPane;
     private javax.swing.JTable tblRatings;
     private javax.swing.JTextField txtSearch;
