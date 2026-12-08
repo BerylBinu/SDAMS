@@ -2,22 +2,22 @@ package sdams.model;
 
 public class FacilityProblem {
 
-    public enum Status {
-        OPEN, IN_PROGRESS, RESOLVED
-    }
+    public static final String FILE_NAME = "problems.txt";
+    public static final String ID_PREFIX = "FP";
 
-    private final String problemId;
-    private final String instructorId;
-    private final String title;
-    private final String description;
-    private final String location;
-    private final String reportDate;
-    private final Status status;
-    private final String remarks;
+    private String problemId;
+    private String instructorId;
+    private String title;
+    private String description;
+    private String location;
+    private String reportDate;
+    private ProblemStatus status;
+    private String remarks;
 
-    public FacilityProblem(String problemId, String instructorId, String title,
-                           String description, String location, String reportDate,
-                           Status status, String remarks) {
+    public FacilityProblem(String problemId, String instructorId,
+            String title, String description, String location,
+            String reportDate, ProblemStatus status, String remarks) {
+
         this.problemId = problemId;
         this.instructorId = instructorId;
         this.title = title;
@@ -52,11 +52,55 @@ public class FacilityProblem {
         return reportDate;
     }
 
-    public Status getStatus() {
+    public ProblemStatus getStatus() {
         return status;
     }
 
     public String getRemarks() {
         return remarks;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public void setStatus(ProblemStatus status) {
+        this.status = status;
+    }
+
+    public void setRemarks(String remarks) {
+        this.remarks = remarks;
+    }
+
+    public String toFileLine() {
+        return problemId + "|" + instructorId + "|" + title + "|"
+                + description + "|" + location + "|" + reportDate
+                + "|" + status.name() + "|" + remarks;
+    }
+
+    public static FacilityProblem fromFileLine(String line) {
+
+        String[] f = line.split("\\|", -1);
+
+        if (f.length != 8) {
+            return null;
+        }
+
+        try {
+            return new FacilityProblem(
+                    f[0], f[1], f[2], f[3],
+                    f[4], f[5], ProblemStatus.valueOf(f[6]), f[7]
+            );
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 }

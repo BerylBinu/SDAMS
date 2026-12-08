@@ -7,6 +7,7 @@ import javax.swing.table.DefaultTableModel;
 import sdams.model.FacilityProblem;
 import sdams.service.FacilitiesService;
 import javax.swing.JOptionPane;
+import sdams.model.ProblemStatus;
 
 /**
  *
@@ -129,12 +130,12 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
 
         String id = problemsTable.getValueAt(row, 0).toString();
         String currentStatus = problemsTable.getValueAt(row, 3).toString();
-        FacilityProblem.Status nextStatus;
+        ProblemStatus nextStatus;
 
         if (currentStatus.equals("OPEN")) {
-            nextStatus = FacilityProblem.Status.IN_PROGRESS;
+            nextStatus = ProblemStatus.IN_PROGRESS;
         } else if (currentStatus.equals("IN_PROGRESS")) {
-            nextStatus = FacilityProblem.Status.RESOLVED;
+            nextStatus = ProblemStatus.RESOLVED;
         } else {
             JOptionPane.showMessageDialog(this, "This problem is already resolved.");
             return;
@@ -170,12 +171,12 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
 
         String id = problemsTable.getValueAt(row, 0).toString();
         String currentStatus = problemsTable.getValueAt(row, 3).toString();
-        FacilityProblem.Status nextStatus;
+        ProblemStatus nextStatus;
 
         if (currentStatus.equals("OPEN")) {
-            nextStatus = FacilityProblem.Status.IN_PROGRESS;
+            nextStatus = ProblemStatus.IN_PROGRESS;
         } else if (currentStatus.equals("IN_PROGRESS")) {
-            nextStatus = FacilityProblem.Status.RESOLVED;
+            nextStatus = ProblemStatus.RESOLVED;
         } else {
             JOptionPane.showMessageDialog(this, "This problem is already resolved.");
             return;

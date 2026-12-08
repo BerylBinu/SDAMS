@@ -5,6 +5,7 @@ import sdams.model.Equipment;
 import sdams.util.FileManager;
 import java.util.LinkedHashMap;
 import sdams.model.FacilityProblem;
+import sdams.model.ProblemStatus;
 
 public class FacilitiesService {
 
@@ -163,7 +164,7 @@ public class FacilitiesService {
                         "Each problem record must have 8 fields: " + fields[0]);
             }
 
-            FacilityProblem.Status status = FacilityProblem.Status.valueOf(fields[6]);
+            ProblemStatus status = ProblemStatus.valueOf(fields[6]);
 
             problems.add(new FacilityProblem(
                     fields[0], fields[1], fields[2], fields[3],
@@ -185,7 +186,7 @@ public class FacilitiesService {
         }
 
         return matches;
-    }    public boolean updateProblem(String problemId, FacilityProblem.Status newStatus,
+    }    public boolean updateProblem(String problemId, ProblemStatus newStatus,
                                  String remarks) {
         if (problemId == null || problemId.trim().isEmpty() || newStatus == null) {
             throw new IllegalArgumentException("Enter a problem ID and select a status.");
@@ -203,13 +204,13 @@ public class FacilitiesService {
             String[] fields = lines.get(i).split("\\|", -1);
 
             if (fields.length == 8 && fields[0].equalsIgnoreCase(id)) {
-                FacilityProblem.Status current = FacilityProblem.Status.valueOf(fields[6]);
+                ProblemStatus current = ProblemStatus.valueOf(fields[6]);
 
                 boolean canAdvance =
-                        (current == FacilityProblem.Status.OPEN
-                                && newStatus == FacilityProblem.Status.IN_PROGRESS)
-                        || (current == FacilityProblem.Status.IN_PROGRESS
-                                && newStatus == FacilityProblem.Status.RESOLVED);
+                        (current == ProblemStatus.OPEN
+                                && newStatus == ProblemStatus.IN_PROGRESS)
+                        || (current == ProblemStatus.IN_PROGRESS
+                                && newStatus == ProblemStatus.RESOLVED);
 
                 if (!canAdvance) {
                     throw new IllegalArgumentException(
