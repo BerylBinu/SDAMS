@@ -17,6 +17,8 @@ import sdams.gui.student.StudentMenu;
 import sdams.model.Student;
 import sdams.gui.instructor.InstructorMenu;
 import sdams.model.Instructor;
+import sdams.gui.attendance.AttendanceOfficerMenu;
+import sdams.model.AttendanceOfficer;
 
 public class LoginForm extends javax.swing.JFrame {
 
@@ -158,7 +160,9 @@ private static final java.util.logging.Logger logger = java.util.logging.Logger.
                 facilitiesMenu.setLocationRelativeTo(this);
                 facilitiesMenu.setVisible(true);
                 break;
-            // Attendance Officer: add your case here
+            case ATTENDANCE_OFFICER:
+                new AttendanceOfficerMenu((AttendanceOfficer) user).setVisible(true);
+                break;
             default:
                 JOptionPane.showMessageDialog(this,
                         "The " + user.getRole() + " menu is not available yet.");
