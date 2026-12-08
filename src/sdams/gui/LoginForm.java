@@ -17,7 +17,6 @@ import sdams.model.Student;
 
 public class LoginForm extends javax.swing.JFrame {
 
-    // Your existing private static final line goes here.
 private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
 
     private final UserService userService = new UserService();
@@ -137,25 +136,29 @@ private static final java.util.logging.Logger logger = java.util.logging.Logger.
 
         openMenu(user);
     }//GEN-LAST:event_btnLoginActionPerformed
-    private void openMenu(User user) {
+        private void openMenu(User user) {
         switch (user.getRole()) {
-                        case FACILITIES_OFFICER:
+            case MANAGER:
+                new ManagerMenu((Manager) user).setVisible(true);
+                break;
+            case ADMINISTRATOR:
+                new AdministratorMenu((Administrator) user).setVisible(true);
+                break;
+            case STUDENT:
+                new StudentMenu((Student) user).setVisible(true);
+                break;
+            case FACILITIES_OFFICER:
                 FacilitiesMenuForm facilitiesMenu = new FacilitiesMenuForm();
                 facilitiesMenu.setLocationRelativeTo(this);
                 facilitiesMenu.setVisible(true);
                 break;
-
-            case STUDENT:
-                new StudentMenu((Student) user).setVisible(true);
-                break;
-
+            // Instructor and Attendance Officer: add your case here
             default:
                 JOptionPane.showMessageDialog(this,
                         "The " + user.getRole() + " menu is not available yet.");
-                return;
+                return;   // stay on the login screen
         }
-
-        dispose();
+        this.dispose();
     }
           
     /**
