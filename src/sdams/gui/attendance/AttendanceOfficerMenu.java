@@ -111,7 +111,7 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnTakeAttendanceActionPerformed
 
     private void btnAttendanceRecordsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAttendanceRecordsActionPerformed
-       JOptionPane.showMessageDialog(this, "Attendance Records screen coming in Step A8.");        
+               new AttendanceRecordsForm().setVisible(true);        
     }//GEN-LAST:event_btnAttendanceRecordsActionPerformed
 
     private void btnAttendanceReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAttendanceReportActionPerformed
