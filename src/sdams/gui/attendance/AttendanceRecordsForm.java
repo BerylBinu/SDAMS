@@ -124,55 +124,57 @@ public class AttendanceRecordsForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 36)); // NOI18N
         lblTitle.setText("Attendance Records");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel2.setText("Student :");
 
-        txtStudent.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtStudent.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel1.setText("Class :");
 
-        txtClass.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtClass.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel3.setText("Instructor :");
 
-        txtInstructor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtInstructor.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel4.setText("Discipline :");
 
-        cboDiscipline.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cboDiscipline.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cboDiscipline.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel5.setText("Status :");
 
-        cboStatus.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cboStatus.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cboStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel6.setText("From :");
 
-        txtFromDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtFromDate.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel7.setText("To :");
 
-        txtToDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtToDate.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
+        jLabel8.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel8.setText("(yyyy-MM-dd)");
 
+        jLabel9.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel9.setText("(yyyy-MM-dd)");
 
-        btnSearch.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
-        btnReset.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnReset.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnReset.setText("Reset");
         btnReset.addActionListener(this::btnResetActionPerformed);
 
@@ -189,10 +191,10 @@ public class AttendanceRecordsForm extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblRecords);
 
-        lblCount.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCount.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         lblCount.setText("0 record(s) shown");
 
-        btnBack.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 

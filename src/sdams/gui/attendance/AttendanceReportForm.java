@@ -103,20 +103,20 @@ public class AttendanceReportForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 36)); // NOI18N
         lblTitle.setText("Attendance Report");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel2.setText("Report :");
 
-        cboReportType.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cboReportType.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cboReportType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        btnGenerate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnGenerate.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnGenerate.setText("Generate");
         btnGenerate.addActionListener(this::btnGenerateActionPerformed);
 
-        lblReportTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblReportTitle.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         lblReportTitle.setText("Report");
 
         tblReport.setModel(new javax.swing.table.DefaultTableModel(
@@ -132,10 +132,10 @@ public class AttendanceReportForm extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblReport);
 
-        lblOverall.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblOverall.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         lblOverall.setText("Overall :");
 
-        btnBack.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
@@ -178,7 +178,7 @@ public class AttendanceReportForm extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 276, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblOverall)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addComponent(btnBack)
                 .addContainerGap())
         );

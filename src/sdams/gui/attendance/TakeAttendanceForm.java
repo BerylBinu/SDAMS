@@ -129,20 +129,20 @@ public class TakeAttendanceForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 36)); // NOI18N
         lblTitle.setText("Take Attendance ");
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel1.setText("Class :");
 
-        cboClass.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cboClass.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cboClass.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        btnLoad.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnLoad.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnLoad.setText("Load Students");
         btnLoad.addActionListener(this::btnLoadActionPerformed);
 
-        lblClassInfo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblClassInfo.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         lblClassInfo.setText("Choose a class and click Load Students.");
 
         tblStudents.setModel(new javax.swing.table.DefaultTableModel(
@@ -163,21 +163,21 @@ public class TakeAttendanceForm extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblStudents);
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabel3.setText("Mark selected student as :");
 
-        cboStatus.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cboStatus.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cboStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        btnSave.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnSave.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnSave.setText("Save");
         btnSave.addActionListener(this::btnSaveActionPerformed);
 
-        btnMarkRestPresent.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnMarkRestPresent.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnMarkRestPresent.setText("Mark Rest Present");
         btnMarkRestPresent.addActionListener(this::btnMarkRestPresentActionPerformed);
 
-        btnBack.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
@@ -231,7 +231,7 @@ public class TakeAttendanceForm extends javax.swing.JFrame {
                 .addGap(29, 29, 29)
                 .addComponent(lblClassInfo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 289, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 303, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)

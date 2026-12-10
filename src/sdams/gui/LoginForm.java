@@ -182,7 +182,7 @@ private static final java.util.logging.Logger logger = java.util.logging.Logger.
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("FlatLaf Cupertino Light".equals(info.getName())) {
+                if ("FlatLaf Cupertino Dark".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }

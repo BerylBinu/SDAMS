@@ -48,19 +48,23 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblWelcome.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         lblWelcome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblWelcome.setText("Welcome");
 
+        btnTakeAttendance.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnTakeAttendance.setText("Take Attendance");
         btnTakeAttendance.addActionListener(this::btnTakeAttendanceActionPerformed);
 
+        btnAttendanceRecords.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnAttendanceRecords.setText("Attendance Records");
         btnAttendanceRecords.addActionListener(this::btnAttendanceRecordsActionPerformed);
 
+        btnAttendanceReport.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnAttendanceReport.setText("Attendance Report");
         btnAttendanceReport.addActionListener(this::btnAttendanceReportActionPerformed);
 
+        btnLogout.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnLogout.setText("Logout");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
@@ -71,21 +75,20 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(117, 117, 117)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(btnAttendanceReport)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(124, 124, 124)
-                                .addComponent(btnAttendanceRecords))
+                            .addComponent(btnAttendanceRecords)
                             .addComponent(btnTakeAttendance))
-                        .addGap(0, 134, Short.MAX_VALUE))
+                        .addGap(0, 98, Short.MAX_VALUE))
+                    .addComponent(lblWelcome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnLogout))
-                    .addComponent(lblWelcome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnLogout)))
                 .addContainerGap())
         );
 
-        layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {btnAttendanceRecords, btnAttendanceReport, btnLogout, btnTakeAttendance});
+        layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {btnAttendanceRecords, btnAttendanceReport, btnTakeAttendance});
 
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -98,7 +101,7 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
                 .addComponent(btnAttendanceRecords)
                 .addGap(18, 18, 18)
                 .addComponent(btnAttendanceReport)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 85, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
                 .addComponent(btnLogout)
                 .addContainerGap())
         );
