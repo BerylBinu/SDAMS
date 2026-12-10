@@ -109,35 +109,35 @@ public class PaymentRecordsForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         lblTitle.setText("Payment Records");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel2.setText("Search :");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel3.setText("Status :");
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel4.setText("From :");
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel5.setText("To :");
 
-        txtKeyword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtKeyword.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
-        cboStatus.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cboStatus.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cboStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        txtFromDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtFromDate.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
-        txtToDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtToDate.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
-        btnFilter.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnFilter.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnFilter.setText("Filter");
         btnFilter.addActionListener(this::btnFilterActionPerformed);
 
-        btnReset.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnReset.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnReset.setText("Reset");
         btnReset.addActionListener(this::btnResetActionPerformed);
 
@@ -154,23 +154,23 @@ public class PaymentRecordsForm extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblPayments);
 
-        lblCount.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCount.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         lblCount.setText("0 payment(s) shown");
 
-        lblTotalPaid.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblTotalPaid.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         lblTotalPaid.setText("Total paid: RM0.00");
 
-        lblTotalRefunded.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblTotalRefunded.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         lblTotalRefunded.setText("Total refunded: RM0.00");
 
-        btnBack.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel1.setText("(yyyy-MM-dd)");
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jLabel6.setText("(yyyy-MM-dd)");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -258,7 +258,7 @@ public class PaymentRecordsForm extends javax.swing.JFrame {
                     .addComponent(lblCount)
                     .addComponent(lblTotalPaid)
                     .addComponent(lblTotalRefunded))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
                 .addComponent(btnBack)
                 .addContainerGap())
         );

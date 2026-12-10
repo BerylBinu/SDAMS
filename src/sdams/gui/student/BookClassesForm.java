@@ -486,18 +486,18 @@ tabBookings.addChangeListener(e -> {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
         lblBreadcrumb.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblBreadcrumb.setText("SDAMS / Student");
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblTitle.setText("\tBook Classes");
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblSubtitle.setText("\tBrowse available classes and manage your bookings.");
 
@@ -505,7 +505,7 @@ tabBookings.addChangeListener(e -> {
 
         txtSearch.setText("Search classes...");
 
-        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSearch.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
@@ -522,11 +522,11 @@ tabBookings.addChangeListener(e -> {
         ));
         jScrollPane1.setViewportView(tblAvailableClasses);
 
-        btnRefreshClasses.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRefreshClasses.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnRefreshClasses.setText("Refresh");
         btnRefreshClasses.addActionListener(this::btnRefreshClassesActionPerformed);
 
-        btnBookClass.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBookClass.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnBookClass.setText("Book Selected Class");
         btnBookClass.addActionListener(this::btnBookClassActionPerformed);
 
@@ -652,7 +652,7 @@ tabBookings.addChangeListener(e -> {
                                 .addGap(0, 23, Short.MAX_VALUE)))
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnBack)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lblBreadcrumb)
                         .addGap(32, 32, 32))))
@@ -662,7 +662,7 @@ tabBookings.addChangeListener(e -> {
             .addGroup(layout.createSequentialGroup()
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBack)
                     .addComponent(lblBreadcrumb))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblTitle)
@@ -670,7 +670,7 @@ tabBookings.addChangeListener(e -> {
                 .addComponent(lblSubtitle)
                 .addGap(12, 12, 12)
                 .addComponent(tabBookings, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(46, Short.MAX_VALUE))
         );
 
         pack();

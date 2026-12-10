@@ -57,7 +57,7 @@ private void goBack() {
 private void backOnClose() {
     setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
     addWindowListener(new java.awt.event.WindowAdapter() {
-        @Override
+        @Override   
         public void windowClosing(java.awt.event.WindowEvent e) {
             goBack();
         }
@@ -117,74 +117,80 @@ private void configureForm() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel1.setText("\tMANAGE CLASS SCHEDULE");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel2.setText("Class Details");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel3.setText("Class Name");
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel4.setText("Discipline");
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel5.setText("Date");
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel6.setText("Capacity");
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel7.setText("Start Time");
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel8.setText("End Time");
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel9.setText("Fee (RM)");
 
-        txtClassName.setText("Enter class name");
-        txtClassName.addActionListener(this::txtClassNameActionPerformed);
+        txtClassName.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
 
+        txtCapacity.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         txtCapacity.setText("Enter capacity");
         txtCapacity.addActionListener(this::txtCapacityActionPerformed);
 
+        txtEndTime.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         txtEndTime.setText("HH:mm");
 
+        txtFee.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         txtFee.setText("Enter fee");
 
+        txtDate.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         txtDate.setText("YYYY-MM-DD");
 
+        txtStartTime.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         txtStartTime.setText("HH:mm");
         txtStartTime.addActionListener(this::txtStartTimeActionPerformed);
 
+        jComboBox1.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         jComboBox1.setToolTipText("Select discipline");
 
+        jComboBox2.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jButton1.setText("Add Class");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jButton2.setText("Update");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton3.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jButton3.setText("Cancel Class");
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton4.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jButton4.setText("Search");
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
-        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton5.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jButton5.setText("View All");
         jButton5.addActionListener(this::jButton5ActionPerformed);
 
-        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton6.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jButton6.setText("Clear");
         jButton6.addActionListener(this::jButton6ActionPerformed);
 
@@ -201,15 +207,16 @@ private void configureForm() {
         ));
         jScrollPane1.setViewportView(tblClasses);
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel11.setText("Status");
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel10.setText("Actions");
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Times New Roman", 0, 10)); // NOI18N
         jLabel12.setText("Scheduled Classes");
 
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
@@ -307,20 +314,17 @@ private void configureForm() {
                         .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtCapacity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(36, 36, 36)
-                                .addComponent(txtEndTime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel11)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(9, 9, 9)
-                                .addComponent(jLabel8)))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
+                        .addGap(15, 15, 15)
+                        .addComponent(jLabel8)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtEndTime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(15, 15, 15)
+                        .addComponent(jLabel11)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -343,10 +347,6 @@ private void configureForm() {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void txtClassNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtClassNameActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtClassNameActionPerformed
 
     private void txtCapacityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCapacityActionPerformed
         // TODO add your handling code here:

@@ -47,19 +47,23 @@ public class AdministratorMenu extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblWelcome.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         lblWelcome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblWelcome.setText("Welcome");
 
+        btnManageStaff.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnManageStaff.setText("Manage Staff");
         btnManageStaff.addActionListener(this::btnManageStaffActionPerformed);
 
+        btnManageStudents.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnManageStudents.setText("Manage Students");
         btnManageStudents.addActionListener(this::btnManageStudentsActionPerformed);
 
+        btnPaymentRecords.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnPaymentRecords.setText("Payment Records");
         btnPaymentRecords.addActionListener(this::btnPaymentRecordsActionPerformed);
 
+        btnLogout.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnLogout.setText("Logout");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
@@ -68,21 +72,22 @@ public class AdministratorMenu extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnLogout))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblWelcome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(139, 139, 139)
+                        .addComponent(lblWelcome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 115, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnManageStudents)
                             .addComponent(btnManageStaff)
                             .addComponent(btnPaymentRecords))
-                        .addGap(0, 133, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addGap(121, 121, 121))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnLogout)
+                .addGap(166, 166, 166))
         );
 
         layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {btnManageStaff, btnManageStudents, btnPaymentRecords});
@@ -92,15 +97,15 @@ public class AdministratorMenu extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblWelcome)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 41, Short.MAX_VALUE)
                 .addComponent(btnManageStaff)
                 .addGap(18, 18, 18)
                 .addComponent(btnManageStudents)
                 .addGap(18, 18, 18)
                 .addComponent(btnPaymentRecords)
-                .addGap(76, 76, 76)
+                .addGap(18, 18, 18)
                 .addComponent(btnLogout)
-                .addContainerGap())
+                .addGap(58, 58, 58))
         );
 
         pack();

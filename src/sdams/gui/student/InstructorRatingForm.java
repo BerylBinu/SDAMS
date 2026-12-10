@@ -442,18 +442,18 @@ private void setupRatingControls() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
         lblBreadcrumb.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblBreadcrumb.setText("SDAMS / Student");
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblTitle.setText("\tInstructor Rating");
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblSubtitle.setText("Rate instructors for attended classes and view your previous ratings.");
 
@@ -550,10 +550,10 @@ private void setupRatingControls() {
 
         tabRatings.addTab("Rate Instructor", pnlRateInstructor);
 
-        lblMyRatings.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblMyRatings.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         lblMyRatings.setText("My ratings");
 
-        btnRefreshRatings.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRefreshRatings.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnRefreshRatings.setText("Refresh");
         btnRefreshRatings.addActionListener(this::btnRefreshRatingsActionPerformed);
 
@@ -570,6 +570,7 @@ private void setupRatingControls() {
         ));
         jScrollPane2.setViewportView(tblMyRatings);
 
+        lblMyRatingsInfo.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         lblMyRatingsInfo.setText("View your previously submitted instructor ratings.");
 
         javax.swing.GroupLayout pnlMyRatingsLayout = new javax.swing.GroupLayout(pnlMyRatings);
@@ -598,7 +599,7 @@ private void setupRatingControls() {
                             .addComponent(btnRefreshRatings, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblMyRatings, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 369, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 368, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -631,7 +632,7 @@ private void setupRatingControls() {
             .addGroup(layout.createSequentialGroup()
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBack)
                     .addComponent(lblBreadcrumb))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblTitle)
@@ -639,7 +640,7 @@ private void setupRatingControls() {
                 .addComponent(lblSubtitle)
                 .addGap(12, 12, 12)
                 .addComponent(tabRatings, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(48, Short.MAX_VALUE))
+                .addContainerGap(72, Short.MAX_VALUE))
         );
 
         pack();

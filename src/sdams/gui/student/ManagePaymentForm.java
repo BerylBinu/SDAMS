@@ -438,18 +438,18 @@ private void setupFilters() {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("SDAMS - Manage Payment");
 
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
         lblBreadcrumb.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblBreadcrumb.setText("SDAMS / Student");
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblTitle.setText("Manage Payment");
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblSubtitle.setText("Make payments for your registered classes and view payment history.");
 
@@ -468,17 +468,18 @@ private void setupFilters() {
         ));
         jScrollPane1.setViewportView(tblUnpaidBookings);
 
-        btnRefreshUnpaid.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRefreshUnpaid.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnRefreshUnpaid.setText("Refresh");
         btnRefreshUnpaid.addActionListener(this::btnRefreshUnpaidActionPerformed);
 
-        btnMakePayment.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnMakePayment.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnMakePayment.setText("Make Payment");
         btnMakePayment.addActionListener(this::btnMakePaymentActionPerformed);
 
-        lblUnpaidBookings.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblUnpaidBookings.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         lblUnpaidBookings.setText("Unpaid bookings");
 
+        lblPaymentInfo.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         lblPaymentInfo.setText("Select a registered class to make a payment.");
 
         javax.swing.GroupLayout pnlMakePaymentLayout = new javax.swing.GroupLayout(pnlMakePayment);
@@ -513,7 +514,7 @@ private void setupFilters() {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 308, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnMakePayment, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(11, Short.MAX_VALUE))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
 
         tabPayments.addTab("Make Payment", pnlMakePayment);
@@ -623,7 +624,7 @@ private void setupFilters() {
                 .addComponent(lblSubtitle)
                 .addGap(12, 12, 12)
                 .addComponent(tabPayments, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(46, Short.MAX_VALUE))
         );
 
         pack();

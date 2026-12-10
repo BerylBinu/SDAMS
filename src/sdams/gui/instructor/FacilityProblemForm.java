@@ -66,32 +66,50 @@ public class FacilityProblemForm extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("SDAMS - Facility Problems");
 
-        lblHeading.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblHeading.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         lblHeading.setText("FACILITY PROBLEM REPORTS");
 
+        lblTitle.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         lblTitle.setText("Title:");
 
+        lblDescription.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         lblDescription.setText("Description:");
 
+        lblLocation.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         lblLocation.setText("Location:");
 
+        lblSearch.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         lblSearch.setText("Search:");
 
+        txtTitle.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        txtDescription.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        txtLocation.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+
+        btnAdd.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnAdd.setText("Add Report");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
+        btnUpdate.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnUpdate.setText("Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
+        btnDelete.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnDelete.setText("Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
+        btnView.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnView.setText("View All");
         btnView.addActionListener(this::btnViewActionPerformed);
 
+        btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
+        btnClear.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnClear.setText("Clear");
         btnClear.addActionListener(this::btnClearActionPerformed);
 
@@ -166,7 +184,7 @@ public class FacilityProblemForm extends javax.swing.JFrame {
                                 .addComponent(btnSearch)))))
                 .addGap(12, 12, 12))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(295, Short.MAX_VALUE)
+                .addContainerGap(263, Short.MAX_VALUE)
                 .addComponent(lblHeading)
                 .addGap(295, 295, 295))
         );
@@ -203,7 +221,7 @@ public class FacilityProblemForm extends javax.swing.JFrame {
                 .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnBack)
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addContainerGap(33, Short.MAX_VALUE))
         );
 
         pack();

@@ -153,6 +153,7 @@ public class StockReportsForm extends javax.swing.JFrame {
         ));
         jScrollPane3.setViewportView(lowStockTable);
 
+        jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel3.setText("Low Stock (5 units or fewer)");
         jLabel3.setToolTipText("");
 

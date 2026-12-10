@@ -158,18 +158,23 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(equipmentTable);
 
+        jButton1.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jButton1.setText("Search");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
+        jButton2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jButton2.setText("Add Equipment");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
+        jButton3.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jButton3.setText("Delete Equipment");
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
+        jButton4.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jButton4.setText("Edit Equipment");
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 

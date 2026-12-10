@@ -52,16 +52,20 @@ public class InstructorRatingsForm extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("SDAMS - Student Ratings");
 
-        lblHeading.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblHeading.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         lblHeading.setText("STUDENT RATINGS");
 
+        lblSearch.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         lblSearch.setText("Search by rating, student, class, score, comment or date:");
 
+        txtSearch.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         txtSearch.addActionListener(this::txtSearchActionPerformed);
 
+        btnSearch.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
+        btnViewAll.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         btnViewAll.setText("View All");
         btnViewAll.addActionListener(this::btnViewAllActionPerformed);
 
@@ -83,6 +87,7 @@ public class InstructorRatingsForm extends javax.swing.JFrame {
         });
         scrollPane.setViewportView(tblRatings);
 
+        btnBack.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
@@ -103,7 +108,7 @@ public class InstructorRatingsForm extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblSearch)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtSearch, javax.swing.GroupLayout.DEFAULT_SIZE, 321, Short.MAX_VALUE)
+                                .addComponent(txtSearch, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnSearch)
                                 .addGap(18, 18, 18)
