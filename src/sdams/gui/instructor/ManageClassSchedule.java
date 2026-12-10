@@ -35,6 +35,7 @@ public class ManageClassSchedule extends javax.swing.JFrame {
     initComponents();
     configureForm();
     setLocationRelativeTo(null);
+    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
 }
 
 public ManageClassSchedule(Instructor instructor) {
@@ -45,6 +46,7 @@ public ManageClassSchedule(Instructor instructor) {
     setLocationRelativeTo(null);
     loadClasses();
     backOnClose();
+    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
 }
 
 /** Back button: return to the Instructor menu. */

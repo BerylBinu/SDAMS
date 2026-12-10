@@ -29,6 +29,7 @@ public class PaymentRecordsForm extends javax.swing.JFrame {
         setupStatusBox();
         setupTable();
         loadTable(paymentService.getAllPayments());
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Fills the Status drop-down: All, Paid, Refunded. */

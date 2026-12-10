@@ -20,6 +20,7 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
     /** Used only by the NetBeans designer preview. */
     public AttendanceOfficerMenu() {
         initComponents();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Opened by LoginForm after an Attendance Officer logs in. */
@@ -29,6 +30,7 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
         lblWelcome.setText("Welcome, " + officer.getName() + " (" + officer.getId() + ")");
         setTitle("SDAMS - Attendance Officer Menu");
         setLocationRelativeTo(null);
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /**

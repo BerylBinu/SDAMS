@@ -23,6 +23,7 @@ public class StudentMenu extends javax.swing.JFrame {
         initComponents();
         setTitle("SDAMS - Student Menu");
         setLocationRelativeTo(null);   // centre on screen
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     // Constructor for logged-in students

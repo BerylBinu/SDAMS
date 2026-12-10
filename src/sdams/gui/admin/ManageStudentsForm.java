@@ -28,6 +28,7 @@ public class ManageStudentsForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setupTable();
         loadTable(studentService.getAllStudents());
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Sets the table's columns and makes it read-only. */

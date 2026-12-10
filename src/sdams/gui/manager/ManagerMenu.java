@@ -17,6 +17,7 @@ public class ManagerMenu extends javax.swing.JFrame {
      */
     public ManagerMenu() {
         initComponents();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
     
     private Manager manager;   // the logged-in manager, used in later steps
@@ -27,6 +28,7 @@ public class ManagerMenu extends javax.swing.JFrame {
         lblWelcome.setText("Welcome, " + manager.getName());
         setTitle("SDAMS - Manager Menu");
         setLocationRelativeTo(null);
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /**

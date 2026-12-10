@@ -26,6 +26,7 @@ public class BookClassesForm extends javax.swing.JFrame {
     styleForm();
     setupTables();
     adjustColumnWidths();
+    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
 }
 
     // Constructor for authenticated students

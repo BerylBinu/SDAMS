@@ -35,6 +35,7 @@ public class ManageStaffForm extends javax.swing.JFrame {
         setupRoleBoxes();
         setupTable();
         loadTable(staffService.getAllStaff());
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Fills both drop-downs with the role names. */

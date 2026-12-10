@@ -26,6 +26,7 @@ private sdams.service.BookingService bookingService;
     setupTables();
     adjustColumnWidths();
     setupFilters();
+    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
 }
 
 

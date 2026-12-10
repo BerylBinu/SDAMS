@@ -25,6 +25,7 @@ public class RevenueReportForm extends javax.swing.JFrame {
      */
     public RevenueReportForm() {
         initComponents();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     private final RevenueReportService reportService = new RevenueReportService();
@@ -40,6 +41,7 @@ public class RevenueReportForm extends javax.swing.JFrame {
         setupTable();
         showMonthlyReport();            // opens on this month's report
         backOnClose();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Clicking the window's X does the same as Back, instead of closing the whole program. */

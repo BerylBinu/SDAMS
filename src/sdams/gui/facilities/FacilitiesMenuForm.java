@@ -23,6 +23,7 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
     public FacilitiesMenuForm() {
         initComponents();
                 getContentPane().setBackground(java.awt.Color.WHITE);
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     public FacilitiesMenuForm(FacilitiesOfficer officer) {

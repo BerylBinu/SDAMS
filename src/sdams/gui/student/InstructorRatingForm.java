@@ -24,6 +24,7 @@ private sdams.service.RatingService ratingService;
     setupTables();
     adjustColumnWidths();
     setupRatingControls();
+    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
 }
 
  

@@ -34,6 +34,7 @@ public class AttendanceReportForm extends javax.swing.JFrame {
         setupReportBox();
         setupTable();
         showReport(reports[0]);   // open with the first report already shown
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** The drop-down lists each report's own title, in the same order as the array. */

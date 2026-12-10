@@ -25,6 +25,7 @@ public class StaffReportForm extends javax.swing.JFrame {
      */
     public StaffReportForm() {
         initComponents();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
     
     private final StaffReportService reportService = new StaffReportService();
@@ -40,6 +41,7 @@ public class StaffReportForm extends javax.swing.JFrame {
         setupTable();
         showReport(reportService.getAllStaff());
         backOnClose();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Clicking the window's X does the same as Back, instead of closing the whole program. */

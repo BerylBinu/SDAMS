@@ -28,6 +28,7 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
 
         initComponents();
         loadEquipment("");
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     private sdams.model.FacilitiesOfficer officer;   // the logged-in officer, used by Back

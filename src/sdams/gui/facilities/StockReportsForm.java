@@ -21,6 +21,7 @@ public class StockReportsForm extends javax.swing.JFrame {
     public StockReportsForm() {
         initComponents();
         loadStockTotals("");
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     private sdams.model.FacilitiesOfficer officer;   // the logged-in officer, used by Back

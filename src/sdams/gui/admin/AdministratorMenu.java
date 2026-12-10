@@ -20,6 +20,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
     /** Used only by the NetBeans designer preview. */
     public AdministratorMenu() {
         initComponents();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Opened by LoginForm after an Administrator logs in. */
@@ -29,6 +30,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
         lblWelcome.setText("Welcome, " + admin.getName() + " (" + admin.getId() + ")");
         setTitle("SDAMS - Administrator Menu");
         setLocationRelativeTo(null);   // centre on screen
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
     /**
      * This method is called from within the constructor to initialize the form.

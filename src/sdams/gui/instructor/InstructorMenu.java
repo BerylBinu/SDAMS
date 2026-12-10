@@ -33,6 +33,7 @@ public class InstructorMenu extends javax.swing.JFrame {
     setTitle("SDAMS - Instructor Dashboard");
     setLocationRelativeTo(null);
     if (instructor != null) jLabel2.setText("Welcome, " + instructor.getName() + " (" + instructor.getId() + ")");
+    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
 }
 
     /**

@@ -30,6 +30,7 @@ public class TakeAttendanceForm extends javax.swing.JFrame {
     /** Used only by the NetBeans designer preview. Open this screen from the menu. */
     public TakeAttendanceForm() {
         initComponents();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Opened from AttendanceOfficerMenu with the logged-in officer. */
@@ -41,6 +42,7 @@ public class TakeAttendanceForm extends javax.swing.JFrame {
         setupClassBox();
         setupStatusBox();
         setupTable();
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Fills the class drop-down with finished, non-cancelled classes. */

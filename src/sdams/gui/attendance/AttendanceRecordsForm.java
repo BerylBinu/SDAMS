@@ -31,6 +31,7 @@ public class AttendanceRecordsForm extends javax.swing.JFrame {
         setupFilterBoxes();
         setupTable();
         loadTable(recordService.getAllDetails());
+        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
     }
 
     /** Fills the Discipline and Status drop-downs. Index 0 of each means "no filter". */
