@@ -6,6 +6,7 @@ import java.awt.Container;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
+import java.awt.GridBagLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
@@ -81,8 +82,13 @@ public final class UITheme {
         UIManager.put("Panel.background", BACKGROUND);
     }
 
-    /** Gives a whole window the team look, then resizes and centres it. */
+    /**
+     * Gives a whole window the team look, then resizes and centres it.
+     * The window never becomes smaller than the size its owner gave it in the designer.
+     */
     public static void apply(JFrame frame) {
+        int designedWidth = frame.getWidth();
+        int designedHeight = frame.getHeight();
         Container content = frame.getContentPane();
         content.setBackground(BACKGROUND);
         styleAll(content);
@@ -93,7 +99,35 @@ public final class UITheme {
         }
         shrinkCutOffText(content);
         frame.pack();
+        // Keep the designer's size, only growing the window if the new fonts need more room
+        frame.setSize(Math.max(designedWidth, frame.getWidth()), Math.max(designedHeight, frame.getHeight()));
         frame.setLocationRelativeTo(null);     // centre on screen
+    }
+
+    // ---- Size shared by every role's main menu ----
+    public static final int MENU_WIDTH = 480;
+    public static final int MENU_HEIGHT = 400;
+
+    /**
+     * Same as apply(), but for a role's main menu: every menu opens at exactly the same size.
+     * The menu keeps exactly the layout drawn in the designer, placed in the middle of the window.
+     * If a menu ever needs more room than that, it gets the room instead of cutting buttons off.
+     */
+    public static void applyMenu(JFrame frame) {
+        apply(frame);
+
+        // Put the designed menu inside a GridBagLayout panel: a single component in a
+        // GridBagLayout keeps its own size and is centred, so extra space goes evenly around it.
+        Container designed = frame.getContentPane();
+        JPanel centred = new JPanel(new GridBagLayout());
+        centred.setBackground(BACKGROUND);
+        centred.add(designed);
+        frame.setContentPane(centred);
+
+        int needWidth = frame.getPreferredSize().width;
+        int needHeight = frame.getPreferredSize().height;
+        frame.setSize(Math.max(MENU_WIDTH, needWidth), Math.max(MENU_HEIGHT, needHeight));
+        frame.setLocationRelativeTo(null);
     }
 
     /** Goes through every component inside the container, including nested panels. */

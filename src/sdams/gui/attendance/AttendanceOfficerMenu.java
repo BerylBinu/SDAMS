@@ -20,7 +20,7 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
     /** Used only by the NetBeans designer preview. */
     public AttendanceOfficerMenu() {
         initComponents();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
     }
 
     /** Opened by LoginForm after an Attendance Officer logs in. */
@@ -30,7 +30,7 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
         lblWelcome.setText("Welcome, " + officer.getName() + " (" + officer.getId() + ")");
         setTitle("SDAMS - Attendance Officer Menu");
         setLocationRelativeTo(null);
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
     }
 
     /**
@@ -85,8 +85,9 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
                         .addGap(0, 98, Short.MAX_VALUE))
                     .addComponent(lblWelcome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnLogout)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnLogout)
+                        .addGap(146, 146, 146)))
                 .addContainerGap())
         );
 
@@ -103,9 +104,9 @@ public class AttendanceOfficerMenu extends javax.swing.JFrame {
                 .addComponent(btnAttendanceRecords)
                 .addGap(18, 18, 18)
                 .addComponent(btnAttendanceReport)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addComponent(btnLogout)
-                .addContainerGap())
+                .addContainerGap(56, Short.MAX_VALUE))
         );
 
         pack();

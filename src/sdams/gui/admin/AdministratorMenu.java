@@ -20,7 +20,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
     /** Used only by the NetBeans designer preview. */
     public AdministratorMenu() {
         initComponents();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
     }
 
     /** Opened by LoginForm after an Administrator logs in. */
@@ -30,7 +30,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
         lblWelcome.setText("Welcome, " + admin.getName() + " (" + admin.getId() + ")");
         setTitle("SDAMS - Administrator Menu");
         setLocationRelativeTo(null);   // centre on screen
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -80,7 +80,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
                         .addComponent(lblWelcome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 115, Short.MAX_VALUE)
+                        .addGap(0, 121, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnManageStudents)
                             .addComponent(btnManageStaff)
@@ -89,7 +89,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnLogout)
-                .addGap(166, 166, 166))
+                .addGap(159, 159, 159))
         );
 
         layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {btnManageStaff, btnManageStudents, btnPaymentRecords});
