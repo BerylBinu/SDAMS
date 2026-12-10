@@ -43,6 +43,18 @@ public ManagePaymentForm(sdams.model.Student student) {
 
     loadUnpaidBookings();
     loadPaymentHistory();
+    backOnClose();
+}
+
+/** Clicking the window's X does the same as Back, instead of closing the whole program. */
+private void backOnClose() {
+    setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+    addWindowListener(new java.awt.event.WindowAdapter() {
+        @Override
+        public void windowClosing(java.awt.event.WindowEvent e) {
+            btnBack.doClick();
+        }
+    });
 }
 
 
