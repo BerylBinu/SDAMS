@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.attendance;
 
 import java.util.ArrayList;
@@ -30,7 +26,7 @@ public class TakeAttendanceForm extends javax.swing.JFrame {
     /** Used only by the NetBeans designer preview. Open this screen from the menu. */
     public TakeAttendanceForm() {
         initComponents();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Opened from AttendanceOfficerMenu with the logged-in officer. */
@@ -42,7 +38,7 @@ public class TakeAttendanceForm extends javax.swing.JFrame {
         setupClassBox();
         setupStatusBox();
         setupTable();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Fills the class drop-down with finished, non-cancelled classes. */

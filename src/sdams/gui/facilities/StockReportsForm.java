@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.facilities;
 import java.util.Map;
 import javax.swing.table.DefaultTableModel;
@@ -21,7 +17,7 @@ public class StockReportsForm extends javax.swing.JFrame {
     public StockReportsForm() {
         initComponents();
         loadStockTotals("");
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     private sdams.model.FacilitiesOfficer officer;   // the logged-in officer, used by Back
@@ -200,7 +196,7 @@ public class StockReportsForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void stockSearchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_stockSearchFieldActionPerformed
-     loadStockTotals(stockSearchField.getText());        // TODO add your handling code here:
+     loadStockTotals(stockSearchField.getText());
     }//GEN-LAST:event_stockSearchFieldActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

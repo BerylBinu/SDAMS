@@ -2,8 +2,8 @@ package sdams.model;
 
 /**
  * Every user role in SDAMS.
- * Stored in users.txt in uppercase (rule 6), e.g. ADMINISTRATOR.
- * Each role has its own ID prefix (rule 5), e.g. A0001 for administrators.
+ * Stored in users.txt in uppercase, e.g. ADMINISTRATOR.
+ * Each role has its own ID prefix, e.g. A0001 for administrators.
  */
 public enum Role {
     MANAGER("M", "Manager"),

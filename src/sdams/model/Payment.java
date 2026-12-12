@@ -18,7 +18,7 @@ public class Payment {
     private String bookingId;
     private String studentId;
     private double amount;
-    private String paymentDate;     // yyyy-MM-dd (rule 3)
+    private String paymentDate;     // yyyy-MM-dd
     private PaymentStatus status;
 
     public Payment(String paymentId, String bookingId, String studentId,

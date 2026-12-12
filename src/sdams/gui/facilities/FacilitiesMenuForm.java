@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.facilities;
 
 import sdams.gui.LoginForm;
@@ -23,7 +19,7 @@ public class FacilitiesMenuForm extends javax.swing.JFrame {
     public FacilitiesMenuForm() {
         initComponents();
                 getContentPane().setBackground(java.awt.Color.WHITE);
-        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
+        sdams.util.UITheme.applyMenu(this);
     }
 
     public FacilitiesMenuForm(FacilitiesOfficer officer) {

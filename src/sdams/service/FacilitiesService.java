@@ -125,7 +125,9 @@ public class FacilitiesService {
         if (quantity < 0) {
             throw new IllegalArgumentException("Quantity must be zero or more.");
         }
-    }    public ArrayList<Equipment> viewLowStock(String keyword, int stockLimit) {
+    }
+
+    public ArrayList<Equipment> viewLowStock(String keyword, int stockLimit) {
         if (stockLimit < 0) {
             throw new IllegalArgumentException("Stock limit must be zero or more.");
         }

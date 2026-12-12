@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.admin;
 
 import java.util.ArrayList;
@@ -28,7 +24,7 @@ public class ManageStudentsForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setupTable();
         loadTable(studentService.getAllStudents());
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Sets the table's columns and makes it read-only. */

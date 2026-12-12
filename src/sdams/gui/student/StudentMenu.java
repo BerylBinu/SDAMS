@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.student;
 
 /**
@@ -23,7 +19,7 @@ public class StudentMenu extends javax.swing.JFrame {
         initComponents();
         setTitle("SDAMS - Student Menu");
         setLocationRelativeTo(null);   // centre on screen
-        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
+        sdams.util.UITheme.applyMenu(this);
     }
 
     // Constructor for logged-in students

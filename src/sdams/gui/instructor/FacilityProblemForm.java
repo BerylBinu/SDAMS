@@ -21,7 +21,7 @@ public class FacilityProblemForm extends javax.swing.JFrame {
         tblProblems.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         refresh(service.getProblemsByInstructor(instructor.getId()));
         backOnClose();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Back button: return to the Instructor menu. */

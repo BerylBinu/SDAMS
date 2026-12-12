@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.admin;
 
 import javax.swing.JOptionPane;
@@ -20,7 +16,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
     /** Used only by the NetBeans designer preview. */
     public AdministratorMenu() {
         initComponents();
-        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
+        sdams.util.UITheme.applyMenu(this);
     }
 
     /** Opened by LoginForm after an Administrator logs in. */
@@ -30,7 +26,7 @@ public class AdministratorMenu extends javax.swing.JFrame {
         lblWelcome.setText("Welcome, " + admin.getName() + " (" + admin.getId() + ")");
         setTitle("SDAMS - Administrator Menu");
         setLocationRelativeTo(null);   // centre on screen
-        sdams.util.UITheme.applyMenu(this);   // shared team look + same size as every other menu
+        sdams.util.UITheme.applyMenu(this);
     }
     /**
      * This method is called from within the constructor to initialize the form.

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.student;
 
 /**
@@ -26,7 +22,7 @@ private sdams.service.BookingService bookingService;
     setupTables();
     adjustColumnWidths();
     setupFilters();
-    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+    sdams.util.UITheme.apply(this);
 }
 
 
@@ -726,7 +722,6 @@ loadPaymentHistory();
     }//GEN-LAST:event_btnRefreshHistoryActionPerformed
 
     private void txtSearchPaymentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchPaymentsActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchPaymentsActionPerformed
 
     private void btnFilterPaymentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterPaymentsActionPerformed

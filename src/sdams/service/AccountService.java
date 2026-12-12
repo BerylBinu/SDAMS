@@ -90,7 +90,7 @@ public abstract class AccountService {
 
     /**
      * Deletes the user, unless other records still point to their ID
-     * (rule 4: link by ID). Returns an error message, or null if it worked.
+     * Returns an error message, or null if it worked.
      */
     protected String deleteAccount(User user) {
         // Calls the subclass's version: polymorphism

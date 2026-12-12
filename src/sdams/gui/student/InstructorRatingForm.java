@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.student;
 
 /**
@@ -24,7 +20,7 @@ private sdams.service.RatingService ratingService;
     setupTables();
     adjustColumnWidths();
     setupRatingControls();
-    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+    sdams.util.UITheme.apply(this);
 }
 
  
@@ -750,7 +746,6 @@ if (ratingService.hasRatedClass(classId)) {
     }//GEN-LAST:event_btnRefreshRatingsActionPerformed
 
     private void cmbScoreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbScoreActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_cmbScoreActionPerformed
 
     /**

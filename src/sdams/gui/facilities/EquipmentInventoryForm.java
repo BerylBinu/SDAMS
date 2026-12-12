@@ -1,8 +1,3 @@
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.facilities;
 import java.awt.GridLayout;
 import javax.swing.JLabel;
@@ -28,7 +23,7 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
 
         initComponents();
         loadEquipment("");
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     private sdams.model.FacilitiesOfficer officer;   // the logged-in officer, used by Back
@@ -257,7 +252,7 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
             loadEquipment("");
         } else {
             JOptionPane.showMessageDialog(this, "That equipment record was not found.");
-        }        // TODO add your handling code here:
+        }
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
@@ -268,7 +263,7 @@ public class EquipmentInventoryForm extends javax.swing.JFrame {
          return;
      }
 
-     showEquipmentDialog(row);        // TODO add your handling code here:
+     showEquipmentDialog(row);
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

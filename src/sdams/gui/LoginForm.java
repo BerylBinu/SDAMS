@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui;
 
 import javax.swing.JOptionPane;
@@ -31,7 +27,7 @@ private static final java.util.logging.Logger logger = java.util.logging.Logger.
         setTitle("SDAMS - Login");
         setLocationRelativeTo(null);              // centre on screen
         getRootPane().setDefaultButton(btnLogin); // Enter key = Login
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /**

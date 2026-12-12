@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.facilities;
 import javax.swing.table.DefaultTableModel;
 import sdams.model.FacilityProblem;
@@ -23,7 +19,7 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
     public FacilityProblemsForm() {
         initComponents();
         loadProblems("");
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     private sdams.model.FacilitiesOfficer officer;   // the logged-in officer, used by Back
@@ -199,7 +195,7 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
             }
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage());
-        }// TODO add your handling code here:
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -240,7 +236,7 @@ public class FacilityProblemsForm extends javax.swing.JFrame {
             }
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage());
-        }        // TODO add your handling code here:
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

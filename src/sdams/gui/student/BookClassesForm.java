@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.student;
 import java.awt.Color;
 
@@ -26,7 +22,7 @@ public class BookClassesForm extends javax.swing.JFrame {
     styleForm();
     setupTables();
     adjustColumnWidths();
-    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+    sdams.util.UITheme.apply(this);
 }
 
     // Constructor for authenticated students

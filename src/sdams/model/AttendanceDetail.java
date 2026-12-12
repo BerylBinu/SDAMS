@@ -4,7 +4,7 @@ package sdams.model;
  * One attendance record joined with the class, student and instructor it refers to,
  * ready to show in a table or search on.
  *
- * attendance.txt only stores IDs (rule 4: link by ID). This class HAS an
+ * attendance.txt only stores IDs. This class HAS an
  * Attendance and adds the names and class details looked up from the
  * other files, so the screen never has to read them itself.
  */

@@ -19,7 +19,7 @@ public class Attendance {
     private String studentId;
     private AttendanceStatus status;
     private String recordedBy;      // ID of the Attendance Officer, e.g. T0001
-    private String recordDate;      // yyyy-MM-dd (rule 3)
+    private String recordDate;      // yyyy-MM-dd
 
     public Attendance(String attendanceId, String classId, String studentId,
                       AttendanceStatus status, String recordedBy, String recordDate) {

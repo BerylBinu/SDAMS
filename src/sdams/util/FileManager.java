@@ -68,7 +68,7 @@ public class FileManager {
     }
 
     /**
-     * Makes the next ID for a prefix (rule 5: highest existing number + 1).
+     * Makes the next ID for a prefix (highest existing number + 1).
      * Example: file has A0001 and A0003, prefix "A"  ->  returns "A0004".
      */
     public static String generateId(String fileName, String prefix) {

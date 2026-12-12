@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.manager;
 
 import java.util.ArrayList;
@@ -25,7 +21,7 @@ public class StaffReportForm extends javax.swing.JFrame {
      */
     public StaffReportForm() {
         initComponents();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
     
     private final StaffReportService reportService = new StaffReportService();
@@ -41,7 +37,7 @@ public class StaffReportForm extends javax.swing.JFrame {
         setupTable();
         showReport(reportService.getAllStaff());
         backOnClose();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Clicking the window's X does the same as Back, instead of closing the whole program. */

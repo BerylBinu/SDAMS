@@ -1,7 +1,7 @@
 package sdams.model;
 
 /**
- * Status of a payment. Stored in payments.txt in uppercase (rule 6).
+ * Status of a payment. Stored in payments.txt in uppercase.
  */
 public enum PaymentStatus {
     PAID("Paid"),

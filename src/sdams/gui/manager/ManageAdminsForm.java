@@ -20,7 +20,7 @@ public class ManageAdminsForm extends javax.swing.JFrame {
      */
     public ManageAdminsForm() {
         initComponents();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     private final AdminService adminService = new AdminService();
@@ -36,7 +36,7 @@ public class ManageAdminsForm extends javax.swing.JFrame {
         setupTable();
         loadTable(adminService.getAllAdmins());
         backOnClose();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Clicking the window's X does the same as Back, instead of closing the whole program. */
@@ -379,11 +379,7 @@ public class ManageAdminsForm extends javax.swing.JFrame {
         txtPhone.setText(a.getPhone());
     }//GEN-LAST:event_tblAdminsMouseClicked
 
-    /**
-     * @param args the command line arguments
-     */
-    
-        /** Sets the table's columns and makes cells read only. */
+    /** Sets the table's columns and makes cells read only. */
     private void setupTable() {
         String[] columns = {"ID", "Name", "Username", "Email", "Phone"};
         tableModel = new DefaultTableModel(columns, 0) {

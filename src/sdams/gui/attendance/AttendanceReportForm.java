@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.attendance;
 
 import java.util.ArrayList;
@@ -34,7 +30,7 @@ public class AttendanceReportForm extends javax.swing.JFrame {
         setupReportBox();
         setupTable();
         showReport(reports[0]);   // open with the first report already shown
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** The drop-down lists each report's own title, in the same order as the array. */

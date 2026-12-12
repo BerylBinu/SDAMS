@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sdams.gui.attendance;
 
 import java.util.ArrayList;
@@ -31,7 +27,7 @@ public class AttendanceRecordsForm extends javax.swing.JFrame {
         setupFilterBoxes();
         setupTable();
         loadTable(recordService.getAllDetails());
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Fills the Discipline and Status drop-downs. Index 0 of each means "no filter". */

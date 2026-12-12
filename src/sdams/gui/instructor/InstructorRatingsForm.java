@@ -17,7 +17,7 @@ public class InstructorRatingsForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         displayRatings(service.getRatingsByInstructor(instructor.getId()));
         backOnClose();
-        sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+        sdams.util.UITheme.apply(this);
     }
 
     /** Back button: return to the Instructor menu. */

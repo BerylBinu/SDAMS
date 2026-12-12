@@ -40,7 +40,7 @@ public abstract class User {
     }
 
     // ---------- getters and setters ----------
-    // There is no setId(): an ID never changes once created (rule 4).
+    // There is no setId(): an ID never changes once created.
 
     public String getId() { return id; }
 

@@ -1,10 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-
-
-
 /**
  *
  * @author lanim
@@ -35,7 +28,7 @@ public class ManageClassSchedule extends javax.swing.JFrame {
     initComponents();
     configureForm();
     setLocationRelativeTo(null);
-    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+    sdams.util.UITheme.apply(this);
 }
 
 public ManageClassSchedule(Instructor instructor) {
@@ -46,7 +39,7 @@ public ManageClassSchedule(Instructor instructor) {
     setLocationRelativeTo(null);
     loadClasses();
     backOnClose();
-    sdams.util.UITheme.apply(this);   // shared team look, see sdams.util.UITheme
+    sdams.util.UITheme.apply(this);
 }
 
 /** Back button: return to the Instructor menu. */
@@ -357,11 +350,9 @@ private void configureForm() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtCapacityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCapacityActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_txtCapacityActionPerformed
 
     private void txtStartTimeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtStartTimeActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_txtStartTimeActionPerformed
 
     private void tblClassesValueChanged(javax.swing.event.ListSelectionEvent evt) {
@@ -423,7 +414,6 @@ private void configureForm() {
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
 clearFields();
-        // TODO add your handling code here:
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

@@ -2,7 +2,7 @@ package sdams.model;
 
 /**
  * Attendance result for one student in one class.
- * Stored in attendance.txt in uppercase (rule 6).
+ * Stored in attendance.txt in uppercase.
  */
 public enum AttendanceStatus {
     PRESENT("Present"),
